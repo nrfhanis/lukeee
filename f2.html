@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hi Luke ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e8,#ffc4dc,#ffb6d5);
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+font-size:20px;
+color:white;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+.heart:nth-child(1){left:10%;animation-duration:8s;font-size:18px;}
+.heart:nth-child(2){left:25%;animation-duration:10s;font-size:25px;}
+.heart:nth-child(3){left:40%;animation-duration:7s;}
+.heart:nth-child(4){left:60%;animation-duration:9s;font-size:30px;}
+.heart:nth-child(5){left:80%;animation-duration:8s;}
+.heart:nth-child(6){left:90%;animation-duration:11s;}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-120px) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+/* CARD */
+
+.card{
+
+width:340px;
+background:white;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+animation:popup .8s ease;
+z-index:100;
+
+}
+
+@keyframes popup{
+
+0%{
+transform:scale(.6);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+/* IMAGE */
+
+.photo{
+
+width:130px;
+height:130px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid #ffd1e6;
+box-shadow:0 10px 20px rgba(255,105,180,.3);
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+}
+
+h1{
+
+margin-top:18px;
+font-size:30px;
+color:#ff2d6f;
+
+}
+
+p{
+
+margin-top:15px;
+color:#666;
+line-height:1.7;
+font-size:15px;
+
+}
+
+button{
+
+margin-top:28px;
+padding:14px 40px;
+border:none;
+border-radius:50px;
+background:#ff2d6f;
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 20px rgba(255,45,111,.35);
+
+animation:glow 2s infinite;
+
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+}
+
+button:active{
+
+transform:scale(.95);
+
+}
+
+@keyframes glow{
+
+0%{
+box-shadow:0 0 10px rgba(255,45,111,.4);
+}
+
+50%{
+box-shadow:0 0 25px rgba(255,45,111,.8);
+}
+
+100%{
+box-shadow:0 0 10px rgba(255,45,111,.4);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="heart">🤍</div>
+<div class="heart">💖</div>
+<div class="heart">🤍</div>
+<div class="heart">💕</div>
+<div class="heart">💗</div>
+<div class="heart">🤍</div>
+
+<div class="card">
+
+<!-- Tukar nama gambar -->
+<img src="p1.jpeg" class="photo">
+
+<h1>Hi Luke ❤️</h1>
+
+<p>
+Nak tumbuk ? <br><br>
+
+Kalau nak tumbuk pergi kat next page. Tekan button continue sekarang !!💕
+</p>
+
+<button onclick="location.href='f3.html'">
+
+Continue ➜
+
+</button>
+
+</div>
+
+</body>
+</html>

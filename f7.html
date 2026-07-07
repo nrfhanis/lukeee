@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Choose One 💗</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+}
+
+body{
+
+    margin:0;
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ffd6e8,
+    #fff0f6
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+.container{
+
+    width:90%;
+    max-width:900px;
+
+    text-align:center;
+
+    background:white;
+
+    padding:35px 20px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 10px 30px rgba(255,105,180,0.25);
+
+}
+
+
+h1{
+
+    color:#ff4f9a;
+
+    font-size:35px;
+
+    margin-bottom:30px;
+
+}
+
+
+.question{
+
+    font-size:25px;
+
+    color:#ff6fae;
+
+    font-weight:bold;
+
+    margin-bottom:35px;
+
+}
+
+
+
+/* IMAGE SECTION */
+
+.choice-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.card img{
+
+    width:220px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    border:5px solid #ffc1dc;
+
+    transition:0.4s;
+
+}
+
+
+
+.card img:hover{
+
+    transform:scale(1.08);
+
+}
+
+
+
+.vs{
+
+    font-size:40px;
+
+    font-weight:bold;
+
+    color:#ff4f9a;
+
+}
+
+
+
+/* BUTTON */
+
+.buttons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:30px;
+
+    position:relative;
+
+    height:100px;
+
+}
+
+
+
+button{
+
+    width:140px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+
+.yes{
+
+    background:#ff6fae;
+
+    color:white;
+
+}
+
+
+
+.no{
+
+    background:#ffc2da;
+
+    color:#ff4081;
+
+    position:absolute;
+
+    left:55%;
+
+}
+
+
+
+button:hover{
+
+    transform:scale(1.1);
+
+}
+
+
+
+/* BACK BUTTON */
+
+.back{
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+}
+
+
+
+.back a{
+
+    text-decoration:none;
+
+    background:#ff9bc5;
+
+    color:white;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+}
+
+
+
+
+
+@media(max-width:600px){
+
+
+h1{
+
+    font-size:28px;
+
+}
+
+
+.question{
+
+    font-size:21px;
+
+}
+
+
+.card img{
+
+    width:140px;
+
+    height:140px;
+
+}
+
+
+.vs{
+
+    font-size:30px;
+
+}
+
+
+button{
+
+    width:120px;
+
+    font-size:17px;
+
+}
+
+
+.no{
+
+    left:55%;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="back">
+
+<a href="f5.html">
+← Back
+</a>
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+<h1>
+
+Hanis Or ML 💗
+
+</h1>
+
+
+
+
+<div class="question">
+
+HA PILIHHH !
+
+</div>
+
+
+
+
+<div class="choice-area">
+
+
+<div class="card">
+
+<img src="mm.jpeg">
+
+</div>
+
+
+
+
+<div class="vs">
+
+VS
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="ml.jpg">
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="buttons">
+
+
+
+<button class="Hanis"
+onclick="location.href='f8.html'">
+
+Hanis 💗
+
+</button>
+
+
+
+
+<button class="no" id="noBtn">
+
+ML 💔
+
+</button>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+const noBtn = document.getElementById("noBtn");
+
+
+noBtn.addEventListener("click", function(){
+
+
+let moveX = Math.floor(Math.random() * 400) - 200;
+
+let moveY = Math.floor(Math.random() * 220) - 110;
+
+
+
+noBtn.style.transform =
+"translate(" + moveX + "px," + moveY + "px)";
+
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+</html>

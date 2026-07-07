@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Special Space 💗</title>
+<style>
+/* --- GLOBAL STYLES --- */
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", Arial, sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+.page.active {
+    display: flex;
+}
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    border: none;
+    background: #ff9bc5;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 10;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- PAGE 1: SECRET LOCK --- */
+#page1 {
+    background: linear-gradient(135deg,#ffb6c1,#ff69b4);
+    overflow: hidden;
+}
+#page1 .container {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 85%;
+    max-width: 300px;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-10px); }
+    80% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+.shake { animation: shake 0.4s; }
+.dots {
+    font-size: 30px;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+}
+#page1 button {
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: #ff69b4;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 5px 12px rgba(255,105,180,0.4);
+}
+#page1 button:hover { background: #ff85c1; }
+#page1 button:active {
+    transform: scale(1.15);
+    box-shadow: 0 8px 20px rgba(255,105,180,0.6);
+}
+.action {
+    grid-column: span 3;
+    display: flex;
+    gap: 10px;
+}
+.action button {
+    flex: 1;
+    background: #ff4fa3 !important;
+}
+
+/* --- PAGE 2: HI LUKE --- */
+#page2 {
+    background: linear-gradient(135deg,#ffd6e8,#ffc4dc,#ffb6d5);
+    overflow: hidden;
+}
+.falling-heart {
+    position: absolute;
+    font-size: 20px;
+    color: white;
+    animation: fall linear infinite;
+    opacity: .8;
+}
+@keyframes fall {
+    0% { transform: translateY(-120px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+#page2 .card {
+    width: 90%;
+    max-width: 340px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    animation: popup .8s ease;
+    z-index: 5;
+}
+@keyframes popup {
+    0% { transform: scale(.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #ffd1e6;
+    box-shadow: 0 10px 20px rgba(255,105,180,.3);
+    animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+#page2 h1 { margin-top: 18px; font-size: 30px; color: #ff2d6f; }
+#page2 p { margin-top: 15px; color: #666; line-height: 1.7; font-size: 15px; }
+#page2 .continue-btn {
+    margin-top: 28px;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 50px;
+    background: #ff2d6f;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 10px 20px rgba(255,45,111,.35);
+    animation: glow 2s infinite;
+}
+#page2 .continue-btn:hover { transform: translateY(-4px); }
+#page2 .continue-btn:active { transform: scale(.95); }
+@keyframes glow {
+    0% { box-shadow: 0 0 10px rgba(255,45,111,.4); }
+    50% { box-shadow: 0 0 25px rgba(255,45,111,.8); }
+    100% { box-shadow: 0 0 10px rgba(255,45,111,.4); }
+}
+
+/* --- PAGE 3: REASONS --- */
+#page3 {
+    background: linear-gradient(135deg,#ffe6f0,#ffd1e5);
+    align-items: flex-start;
+    padding: 80px 0 40px;
+    overflow-y: auto;
+}
+#page3 .container {
+    width: 90%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.8);
+    padding: 30px 25px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    text-align: center;
+}
+#page3 h1 { color: #a04470; font-size: 26px; margin-bottom: 5px; }
+.subtitle { font-size: 12px; color: #777; margin-bottom: 25px; }
+.reason {
+    background: #fff;
+    border: 1px solid #e7b8ca;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: .4s;
+}
+.reason:hover { transform: scale(1.03); }
+.heart-icon { font-size: 20px; color: #ddd; transition: .4s; }
+.reason.active .heart-icon { color: #ff4f91; transform: scale(1.4) rotate(15deg); }
+.text { text-align: left; }
+.title { color: #8b4163; font-weight: bold; font-size: 14px; }
+.desc { font-size: 11px; color: #777; }
+.reason.pop { animation: bubble .6s; }
+@keyframes bubble {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.12) translateY(-10px); }
+    70% { transform: scale(.95); }
+    100% { transform: scale(1); }
+}
+.love-click {
+    position: absolute;
+    font-size: 20px;
+    animation: fly 1s forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+@keyframes fly {
+    0% { transform: translateY(0) scale(0); opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+}
+#page3 .next {
+    margin-top: 25px;
+    background: #d96b9b;
+    border: none;
+    color: white;
+    padding: 12px 40px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* --- PAGE 4 & PAGE 7: CHOICES (HANIS VS RONALDO / ML) --- */
+#page4, #page7 {
+    background: linear-gradient(135deg,#ffd6e8,#fff0f6);
+}
+.choice-container {
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    background: white;
+    padding: 35px 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(255,105,180,0.25);
+}
+.choice-container h1 { color: #ff4f9a; font-size: 35px; margin-bottom: 30px; }
+.question { font-size: 25px; color: #ff6fae; font-weight: bold; margin-bottom: 35px; }
+.choice-area { display: flex; justify-content: center; align-items: center; gap: 25px; flex-wrap: wrap; }
+.card-img img { width: 220px; height: 220px; object-fit: cover; border-radius: 25px; border: 5px solid #ffc1dc; transition: 0.4s; }
+.card-img img:hover { transform: scale(1.08); }
+.vs { font-size: 40px; font-weight: bold; color: #ff4f9a; }
+.buttons { margin-top: 40px; display: flex; justify-content: center; gap: 30px; }
+.choice-container button { width: 140px; padding: 15px; border: none; border-radius: 50px; font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.yes { background: #ff6fae; color: white; }
+.no { background: #ffc2da; color: #ff4081; }
+.choice-container button:hover { transform: scale(1.1); }
+
+/* Custom for Page 7 Moving Button */
+#page7 .buttons { position: relative; height: 100px; align-items: center; }
+#page7 .no { position: absolute; left: 55%; }
+
+/* --- PAGE 5: SAY YES --- */
+#page5 {
+    background: linear-gradient(135deg,#ffd6e8,#fff5fa);
+    overflow: hidden;
+}
+#page5 .container {
+    width: 92%;
+    max-width: 500px;
+    background: white;
+    padding: 25px 20px;
+    border-radius: 35px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+    z-index: 5;
+}
+#page5 h1 { color: #ff4f9a; font-size: 35px; line-height: 1.3; margin-bottom: 25px; }
+.heart-bounce { display: inline-block; animation: heartMove 1s infinite; }
+@keyframes heartMove {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.2); }
+    100% { transform: translateY(0) scale(1); }
+}
+#page5 video, #page6 video { width: 100%; height: 280px; object-fit: cover; border-radius: 25px; }
+#page5 video { border: 5px solid #ffc1dc; }
+.message-pink { margin-top: 25px; font-size: 24px; color: #ff6fae; font-weight: bold; }
+.continue-pink-btn {
+    margin-top: 25px;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 50px;
+    background: #ff6fae;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+}
+.continue-pink-btn:hover { transform: scale(1.1); background: #ff4f9a; }
+.floating-love { position: absolute; font-size: 35px; animation: floatUp 6s linear infinite; }
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* --- PAGE 6: SAY NO (FIRE) --- */
+#page6 {
+    background: linear-gradient(135deg,#180000,#4b0000,#ff4500);
+    overflow: hidden;
+}
+.rising-fire {
+    position: absolute;
+    bottom: -50px;
+    font-size: 45px;
+    animation: riseFire 6s linear infinite;
+    filter: drop-shadow(0 0 15px orange);
+}
+@keyframes riseFire {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
+#page6 .container {
+    width: 92%;
+    max-width: 500px;
+    background: rgba(0,0,0,0.75);
+    padding: 30px 20px;
+    border-radius: 35px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 35px #ff4500;
+    z-index: 5;
+}
+#page6 h1 { font-size: 35px; color: #ffd000; margin-bottom: 25px; text-shadow: 0 0 15px red; }
+.fire-icon { display: inline-block; animation: shakeFire 1s infinite; }
+@keyframes shakeFire {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+    100% { transform: translateX(0); }
+}
+#page6 video { border: 5px solid #ff4500; box-shadow: 0 0 20px orange; }
+.message-fire { margin-top: 25px; font-size: 24px; font-weight: bold; color: #ffd700; line-height: 1.5; }
+#page6 button { margin-top: 25px; padding: 14px 30px; border: none; border-radius: 50px; background: #ff4500; color: white; font-size: 18px; font-weight: bold; cursor: pointer; transition: .3s; }
+#page6 button:hover { transform: scale(1.1); background: #ff6600; }
+
+/* --- PAGE 8: MEMORIES --- */
+#page8 {
+    background: linear-gradient(135deg,#ffd6e8,#fff5fa);
+    align-items: flex-start;
+    overflow-y: auto;
+}
+.firework-icon { position: absolute; font-size: 35px; animation: explode 5s linear infinite; }
+@keyframes explode {
+    0% { transform: translateY(100vh) scale(0); }
+    50% { transform: translateY(40vh) scale(1.5); }
+    100% { transform: translateY(-20vh) scale(0); }
+}
+#page8 .container, #page9 .container, #page10 .container {
+    width: 90%;
+    max-width: 900px;
+    margin: 80px auto 40px;
+    background: white;
+    padding: 35px 20px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255,105,180,0.25);
+}
+#page8 h1, #page9 h1, #page10 h1 { color: #ff4f9a; font-size: 35px; margin-bottom: 15px; }
+.memory-text { color: #ff6fae; font-size: 22px; font-weight: bold; margin-bottom: 30px; }
+.memory-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.box { background: #fff0f6; padding: 10px; border-radius: 25px; border: 4px solid #ffc1dc; }
+.box img, .box video { width: 100%; height: 220px; object-fit: cover; border-radius: 20px; }
+.next-btn-global { margin-top: 40px; padding: 15px 45px; border: none; border-radius: 50px; background: #ff6fae; color: white; font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.next-btn-global:hover { transform: scale(1.1); }
+
+/* --- PAGE 9: SPECIAL MEMORY --- */
+#page9 {
+    background: linear-gradient(135deg,#ffd6e8,#fff5fa);
+    align-items: flex-start;
+    overflow-y: auto;
+}
+.falling-flower { position: absolute; top: -50px; font-size: 35px; animation: fallFlower 8s linear infinite; }
+@keyframes fallFlower {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(120vh) rotate(360deg); }
+}
+#page9 .container { max-width: 600px; }
+.special-desc { color: #ff6fae; font-size: 21px; font-weight: bold; line-height: 1.5; margin-bottom: 30px; }
+.image-box-special img { width: 100%; max-height: 650px; object-fit: cover; border-radius: 30px; border: 6px solid #ffc1dc; box-shadow: 0 10px 25px rgba(255,105,180,0.3); }
+
+/* --- PAGE 10: FOREVER WITH YOU --- */
+#page10 {
+    background: linear-gradient(135deg,#ffd6e8,#fff5fa);
+    align-items: flex-start;
+    overflow-y: auto;
+}
+.falling-emoji { position: absolute; top: -50px; font-size: 35px; animation: fallEmoji 8s linear infinite; }
+@keyframes fallEmoji {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(120vh) rotate(360deg); }
+}
+#page10 .container { max-width: 600px; }
+.top-text { color: #ff6fae; font-size: 21px; font-weight: bold; line-height: 1.5; margin-bottom: 30px; }
+.circle-image-box { display: flex; justify-content: center; }
+.circle-image-box img { width: 330px; height: 330px; object-fit: cover; border-radius: 50%; border: 8px solid #ffc1dc; box-shadow: 0 10px 30px rgba(255,105,180,0.35); }
+.bottom-text { margin-top: 30px; color: #ff6fae; font-size: 22px; font-weight: bold; line-height: 1.6; }
+
+/* --- RESPONSIVE DESIGN --- */
+@media(max-width:700px){
+    /* Page 3 */
+    #page3 .container { width: 88%; padding: 25px 18px 35px; }
+    #page3 h1 { font-size: 22px; }
+    .title { font-size: 13px; }
+    
+    /* Page 4 & 7 */
+    .choice-container h1 { font-size: 28px; }
+    .question { font-size: 21px; }
+    .card-img img { width: 140px; height: 140px; }
+    .vs { font-size: 30px; }
+    .choice-container button { width: 120px; font-size: 17px; }
+    #page7 .no { left: 55%; }
+    
+    /* Page 5 & 6 */
+    #page5 .container, #page6 .container { width: 90%; padding: 25px 15px; }
+    #page5 h1, #page6 h1 { font-size: 28px; }
+    #page5 video, #page6 video { height: 220px; }
+    .message-pink, .message-fire { font-size: 20px; }
+    .continue-pink-btn { font-size: 18px; padding: 12px 35px; }
+    
+    /* Page 8 */
+    #page8 .container { width: 92%; }
+    .memory-grid { grid-template-columns: 1fr; }
+    .box img, .box video { height: 230px; }
+    
+    /* Page 9 & 10 */
+    #page9 .container, #page10 .container { width: 92%; padding: 25px 15px; }
+    #page9 h1, #page10 h1 { font-size: 28px; }
+    .special-desc, .top-text { font-size: 18px; }
+    .image-box-special img { height: 420px; }
+    .circle-image-box img { width: 240px; height: 240px; }
+    .bottom-text { font-size: 19px; }
+    .next-btn-global { font-size: 18px; padding: 13px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: SECRET LOCK -->
+<div class="page active" id="page1">
+    <div class="container" id="loginBox">
+        <h2>Enter Password</h2>
+        <div class="dots" id="dots"></div>
+        <div class="keypad">
+            <button onclick="press(1)">1</button>
+            <button onclick="press(2)">2</button>
+            <button onclick="press(3)">3</button>
+            <button onclick="press(4)">4</button>
+            <button onclick="press(5)">5</button>
+            <button onclick="press(6)">6</button>
+            <button onclick="press(7)">7</button>
+            <button onclick="press(8)">8</button>
+            <button onclick="press(9)">9</button>
+            <button onclick="clearAll()">C</button>
+            <button onclick="press(0)">0</button>
+            <button onclick="backspace()">⌫</button>
+            <div class="action">
+                <button onclick="checkPass()">ENTER</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2: HI LUKE -->
+<div class="page" id="page2">
+    <div class="falling-heart" style="left:10%; animation-duration:8s; font-size:18px;">🤍</div>
+    <div class="falling-heart" style="left:25%; animation-duration:10s; font-size:25px;">💖</div>
+    <div class="falling-heart" style="left:40%; animation-duration:7s;">🤍</div>
+    <div class="falling-heart" style="left:60%; animation-duration:9s; font-size:30px;">%💕</div>
+    <div class="falling-heart" style="left:80%; animation-duration:8s;">💗</div>
+    <div class="falling-heart" style="left:90%; animation-duration:11s;">🤍</div>
+    
+    <div class="card">
+        <img src="p1.jpeg" class="photo">
+        <h1>Hi Luke ❤️</h1>
+        <p>
+            Nak tumbuk ? <br><br>
+            Kalau nak tumbuk pergi kat next page. Tekan button continue sekarang !!💕
+        </p>
+        <button class="continue-btn" onclick="showPage('page3')">Continue ➜</button>
+    </div>
+</div>
+
+<!-- PAGE 3: REASONS WHY I LIKE YOU -->
+<div class="page" id="page3">
+    <button class="back-btn" onclick="showPage('page2')">⬅ Back</button>
+    <div class="container">
+        <h1>Reasons Why I Like You 💗</h1>
+        <div class="subtitle">Tekan yang mana awak setuju .</div>
+        
+        <div class="reason" onclick="triggerLove(this, event)">
+            <div class="heart-icon">♡</div>
+            <div class="text">
+                <div class="title">Baikkk</div>
+                <div class="desc">Tapi kalau merajuk or marah seharian juga</div>
+            </div>
+        </div>
+        <div class="reason" onclick="triggerLove(this, event)">
+            <div class="heart-icon">♡</div>
+            <div class="text">
+                <div class="title">Gentleman</div>
+                <div class="desc">Maybe ? kan kan</div>
+            </div>
+        </div>
+        <div class="reason" onclick="triggerLove(this, event)">
+            <div class="heart-icon">♡</div>
+            <div class="text">
+                <div class="title">Kelakar</div>
+                <div class="desc">Yang ni I Lurvee</div>
+            </div>
+        </div>
+        <div class="reason" onclick="triggerLove(this, event)">
+            <div class="heart-icon">♡</div>
+            <div class="text">
+                <div class="title">Handsome & Cute</div>
+                <div class="desc">Btw semua la ada kat dia</div>
+            </div>
+        </div>
+        <div class="reason" onclick="triggerLove(this, event)">
+            <div class="heart-icon">♡</div>
+            <div class="text">
+                <div class="title">You healed a part of me that I thought would never heal</div>
+                <div class="desc">Apa reason dia ? tu rahsia</div>
+            </div>
+        </div>
+        <div class="reason" onclick="triggerLove(this, event)">
+            <div class="heart-icon">♡</div>
+            <div class="text">
+                <div class="title">I love how you match my energy</div>
+                <div class="desc">Okay ni rahsia kita dua je</div>
+            </div>
+        </div>
+        
+        <button class="next" onclick="showPage('page4')">Next 💕</button>
+    </div>
+</div>
+
+<!-- PAGE 4: HANIS OR RONALDO -->
+<div class="page" id="page4">
+    <button class="back-btn" onclick="showPage('page3')">⬅ Back</button>
+    <div class="choice-container">
+        <h1>Hanis Or Ronaldo 💗</h1>
+        <div class="question">Suka Yang Mana? 🥺</div>
+        <div class="choice-area">
+            <div class="card-img"><img src="r2.jpg"></div>
+            <div class="vs">VS</div>
+            <div class="card-img"><img src="r1.jpg"></div>
+        </div>
+        <div class="buttons">
+            <button class="yes" onclick="showPage('page5')">HANIS 💗</button>
+            <button class="no" onclick="showPage('page6')">NO 7 💔</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 5: I KNEW YOU'D SAY YES -->
+<div class="page" id="page5">
+    <button class="back-btn" onclick="showPage('page4')">⬅ Back</button>
+    <div class="floating-love" style="left:10%;">💗</div>
+    <div class="floating-love" style="left:80%; animation-delay:2s;">💕</div>
+    <div class="floating-love" style="left:50%; animation-delay:4s;">💖</div>
+    
+    <div class="container">
+        <h1>I knew you'd say yes <span class="heart-bounce"></span> mwah 💗 <span class="heart-bounce"></span></h1>
+        <video autoplay muted loop controls id="v1Video">
+            <source src="v1.mp4" type="video/mp4">
+        </video>
+        <div class="message-pink">Sayang Loqmannnnn 💗</div>
+        <button class="continue-pink-btn" onclick="showPage('page7')">Continue 💗</button>
+    </div>
+</div>
+
+<!-- PAGE 6: NO? 🔥 -->
+<div class="page" id="page6">
+    <button class="back-btn" onclick="showPage('page4')">⬅ Back</button>
+    <div class="rising-fire" style="left:5%; animation-duration:5s;">🔥</div>
+    <div class="rising-fire" style="left:25%; animation-duration:7s; animation-delay:1s;">🔥</div>
+    <div class="rising-fire" style="left:45%; animation-duration:6s; animation-delay:2s;">🔥</div>
+    <div class="rising-fire" style="left:70%; animation-duration:8s; animation-delay:1s;">🔥</div>
+    <div class="rising-fire" style="left:90%; animation-duration:5s; animation-delay:3s;">🔥</div>
+    
+    <div class="container">
+        <h1>NOOO ??!!! <span class="fire-icon">🔥</span></h1>
+        <video autoplay muted loop controls id="v2Video">
+            <source src="v2.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+        <div class="message-fire">Sure ke luke pilih dia ? <br>Dia pun kalah ada hati pilih dia 🔥</div>
+        <button onclick="showPage('page5')">Okay okay YES </button>
+    </div>
+</div>
+
+<!-- PAGE 7: HANIS OR ML -->
+<div class="page" id="page7">
+    <button class="back-btn" onclick="showPage('page5')">⬅ Back</button>
+    <div class="choice-container">
+        <h1>Hanis Or ML 💗</h1>
+        <div class="question">HA PILIHHH !</div>
+        <div class="choice-area">
+            <div class="card-img"><img src="m5.jpg"></div>
+            <div class="vs">VS</div>
+            <div class="card-img"><img src="ml.jpg"></div>
+        </div>
+        <div class="buttons">
+            <button class="yes" onclick="showPage('page8')">Hanis 💗</button>
+            <button class="no" id="noBtn">ML 💔</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 8: OUR MEMORIES -->
+<div class="page" id="page8">
+    <button class="back-btn" onclick="showPage('page7')">⬅ Back</button>
+    <div class="firework-icon" style="left:10%; animation-delay:0s;">🎆</div>
+    <div class="firework-icon" style="left:30%; animation-delay:1s;">✨</div>
+    <div class="firework-icon" style="left:55%; animation-delay:2s;">🎇</div>
+    <div class="firework-icon" style="left:80%; animation-delay:3s;">✨</div>
+    
+    <div class="container">
+        <h1>Ni Random 💗</h1>
+        <div class="memory-text">Ada suprise lepas ni</div>
+        <div class="memory-grid">
+            <div class="box"><img src="p4.jpeg"></div>
+            <div class="box"><img src="p3.jpeg"></div>
+            <div class="box"><img src="m3.jpg"></div>
+            <div class="box"><video controls><source src="v3.mp4" type="video/mp4"></video></div>
+            <div class="box"><video controls><source src="v7.mp4" type="video/mp4"></video></div>
+            <div class="box"><video controls><source src="v5.mp4" type="video/mp4"></video></div>
+        </div>
+        <button class="next-btn-global" onclick="showPage('page9')">Next Ada Manis Manis 💗</button>
+    </div>
+</div>
+
+<!-- PAGE 9: ONE SPECIAL MEMORY -->
+<div class="page" id="page9">
+    <button class="back-btn" onclick="showPage('page8')">⬅ Back</button>
+    <div class="falling-flower" style="left:10%; animation-delay:0s;">🌸</div>
+    <div class="falling-flower" style="left:30%; animation-delay:2s;">🌷</div>
+    <div class="falling-flower" style="left:55%; animation-delay:4s;">🌺</div>
+    <div class="falling-flower" style="left:80%; animation-delay:1s;">🌸</div>
+    
+    <div class="container">
+        <h1>SUPRISEEEE !!! 💗</h1>
+        <div class="special-desc">Cantik kan bunga ni ? kan kan ✨</div>
+        <div class="image-box-special"><img src="m1.jpg"></div>
+        <button class="next-btn-global" onclick="showPage('page10')">Next Supriseeee 💗</button>
+    </div>
+</div>
+
+<!-- PAGE 10: FOREVER WITH YOU -->
+<div class="page" id="page10">
+    <button class="back-btn" onclick="showPage('page9')">⬅ Back</button>
+    <div class="falling-emoji" style="left:10%; animation-delay:0s;">😘</div>
+    <div class="falling-emoji" style="left:30%; animation-delay:2s;">😂</div>
+    <div class="falling-emoji" style="left:55%; animation-delay:4s;">💗</div>
+    <div class="falling-emoji" style="left:80%; animation-delay:1s;">🥰</div>
+    <div class="falling-emoji" style="left:45%; animation-delay:3s;">💕</div>
+    
+    <div class="container">
+        <h1>HAHAHAHA LAST 💗</h1>
+        <div class="top-text">Saya takde gambar awak la hm sayang, ada pun yang ni je so kita tutup website dengan gambar Luke mwah </div>
+        <div class="circle-image-box"><img src="p5.jpeg"></div>
+        <div class="bottom-text">Ingat Luke Web Ni kita je dapat buka. Jangan bagi orang pass and link website ni sbb pass website ni special ytjt 💗😘</div>
+    </div>
+</div>
+
+<!-- --- JAVASCRIPT LOGIC --- -->
+<script>
+// SPA Page Navigation
+function showPage(pageId) {
+    // Sembunyikan semua halaman
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    
+    // Tunjukkan halaman pilihan
+    const targetPage = document.getElementById(pageId);
+    if(targetPage) {
+        targetPage.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+    
+    // Kawalan auto-play/pause video mengikut paparan halaman
+    const v1 = document.getElementById('v1Video');
+    const v2 = document.getElementById('v2Video');
+    if(pageId === 'page5') { v1.play(); } else { v1.pause(); }
+    if(pageId === 'page6') { v2.play(); } else { v2.pause(); }
+}
+
+// Password Logic
+let input = "";
+const password = "23326";
+
+function press(num){
+    if(input.length < 10){
+        input += num;
+        updateDots();
+    }
+}
+function updateDots(){
+    document.getElementById("dots").innerText = "•".repeat(input.length);
+}
+function clearAll(){
+    input = "";
+    updateDots();
+}
+function backspace(){
+    input = input.slice(0,-1);
+    updateDots();
+}
+function checkPass(){
+    if(input === password){
+        showPage('page2');
+        clearAll();
+    } else {
+        if(navigator.vibrate){
+            navigator.vibrate([200,100,200]);
+        }
+        const box = document.getElementById("loginBox");
+        box.classList.add("shake");
+        setTimeout(() => {
+            box.classList.remove("shake");
+        }, 400);
+        alert("SALAH SAYANG !!!");
+        clearAll();
+    }
+}
+
+// Love Click Interaction (Page 3)
+function triggerLove(element, event){
+    element.classList.toggle("active");
+    element.classList.add("pop");
+    setTimeout(()=>{ element.classList.remove("pop"); }, 600);
+    
+    let heart = document.createElement("div");
+    heart.className = "love-click";
+    heart.innerHTML = "💗";
+    heart.style.left = (event.clientX) + "px";
+    heart.style.top = (event.clientY) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); }, 1000);
+}
+
+// Runaway Button Logic (Page 7)
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("click", function(){
+    let moveX = Math.floor(Math.random() * 400) - 200;
+    let moveY = Math.floor(Math.random() * 220) - 110;
+    noBtn.style.transform = "translate(" + moveX + "px," + moveY + "px)";
+});
+</script>
+
+</body>
+</html>

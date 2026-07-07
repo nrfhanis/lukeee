@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>One Special Memory 💗</title>
+
+
+<style>
+
+
+*{
+
+    box-sizing:border-box;
+
+    font-family:"Poppins", Arial, sans-serif;
+
+}
+
+
+
+body{
+
+    margin:0;
+
+    min-height:100vh;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ffd6e8,
+    #fff5fa
+    );
+
+
+    display:flex;
+
+    justify-content:center;
+
+
+    overflow-x:hidden;
+
+
+}
+
+
+
+/* MOVING FLOWERS */
+
+
+.flower{
+
+
+    position:absolute;
+
+
+    top:-50px;
+
+
+    font-size:35px;
+
+
+    animation:fall 8s linear infinite;
+
+
+}
+
+
+
+.flower:nth-child(1){
+
+    left:10%;
+
+    animation-delay:0s;
+
+}
+
+
+
+.flower:nth-child(2){
+
+    left:30%;
+
+    animation-delay:2s;
+
+}
+
+
+
+.flower:nth-child(3){
+
+    left:55%;
+
+    animation-delay:4s;
+
+}
+
+
+
+.flower:nth-child(4){
+
+    left:80%;
+
+    animation-delay:1s;
+
+}
+
+
+
+
+@keyframes fall{
+
+
+0%{
+
+    transform:
+
+    translateY(-10vh)
+    rotate(0deg);
+
+
+}
+
+
+
+100%{
+
+    transform:
+
+    translateY(120vh)
+    rotate(360deg);
+
+
+}
+
+
+
+}
+
+
+
+
+/* BACK BUTTON */
+
+
+.back{
+
+
+    position:absolute;
+
+    top:20px;
+
+    left:20px;
+
+
+}
+
+
+
+.back a{
+
+
+    text-decoration:none;
+
+    background:#ff9bc5;
+
+    color:white;
+
+
+    padding:10px 20px;
+
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+
+}
+
+
+
+
+
+/* CONTAINER */
+
+
+.container{
+
+
+    width:90%;
+
+    max-width:600px;
+
+
+    margin:80px auto 40px;
+
+
+    background:white;
+
+
+    padding:30px 20px;
+
+
+    border-radius:35px;
+
+
+    text-align:center;
+
+
+    box-shadow:
+
+    0 10px 30px rgba(255,105,180,0.25);
+
+
+}
+
+
+
+
+/* TEXT */
+
+
+h1{
+
+
+    color:#ff4f9a;
+
+
+    font-size:36px;
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+.description{
+
+
+    color:#ff6fae;
+
+
+    font-size:21px;
+
+
+    font-weight:bold;
+
+
+    line-height:1.5;
+
+
+    margin-bottom:30px;
+
+
+}
+
+
+
+/* IMAGE */
+
+
+.image-box{
+
+
+    width:100%;
+
+
+}
+
+
+
+.image-box img{
+
+
+    width:100%;
+
+
+    max-height:650px;
+
+
+    object-fit:cover;
+
+
+    border-radius:30px;
+
+
+    border:6px solid #ffc1dc;
+
+
+    box-shadow:
+
+    0 10px 25px rgba(255,105,180,0.3);
+
+
+}
+
+
+
+
+
+/* BUTTON */
+
+
+.next-btn{
+
+
+    margin-top:35px;
+
+
+    padding:15px 45px;
+
+
+    border:none;
+
+
+    border-radius:50px;
+
+
+    background:#ff6fae;
+
+
+    color:white;
+
+
+    font-size:20px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+.next-btn:hover{
+
+
+    transform:scale(1.1);
+
+
+}
+
+
+
+
+/* PHONE */
+
+
+@media(max-width:600px){
+
+
+.container{
+
+
+    width:92%;
+
+
+    padding:25px 15px;
+
+
+}
+
+
+
+h1{
+
+
+    font-size:28px;
+
+
+}
+
+
+
+.description{
+
+
+    font-size:18px;
+
+
+}
+
+
+
+.image-box img{
+
+
+    height:420px;
+
+
+}
+
+
+
+.next-btn{
+
+
+    font-size:18px;
+
+
+    padding:13px 40px;
+
+
+}
+
+
+
+}
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+<!-- FLOWER ANIMATION -->
+
+
+<div class="flower">
+🌸
+</div>
+
+
+<div class="flower">
+🌷
+</div>
+
+
+<div class="flower">
+🌺
+</div>
+
+
+<div class="flower">
+🌸
+</div>
+
+
+
+
+
+
+<div class="back">
+
+
+<a href="f8.html">
+
+← Back
+
+</a>
+
+
+</div>
+
+
+
+
+
+
+<div class="container">
+
+
+
+<h1>
+
+SUPRISEEEE !!! 💗
+
+</h1>
+
+
+
+
+<div class="description">
+
+Cantik kan bunga ni ? kan kan ✨
+
+</div>
+
+
+
+
+
+
+
+<div class="image-box">
+
+
+<img src="m1.jpg">
+
+
+</div>
+
+
+
+
+
+
+<button class="next-btn"
+
+onclick="location.href='f10.html'">
+
+
+Next Supriseeee 💗
+
+
+</button>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</body>
+
+</html>

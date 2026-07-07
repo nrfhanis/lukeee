@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reasons Why I Like You 💗</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    margin:0;
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ffe6f0,
+    #ffd1e5
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding:80px 0 40px;
+
+}
+
+
+/* back button */
+
+.back{
+
+    position:fixed;
+    top:20px;
+    left:20px;
+
+    border:none;
+    background:#d96b9b;
+
+    color:white;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    z-index:10;
+
+}
+
+
+
+/* card */
+
+.container{
+
+    width:90%;
+    max-width:420px;
+
+    background:rgba(255,255,255,0.8);
+
+    padding:30px 25px 40px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+
+    text-align:center;
+
+}
+
+
+
+h1{
+
+    color:#a04470;
+
+    font-size:26px;
+
+    margin-bottom:5px;
+
+}
+
+
+.subtitle{
+
+    font-size:12px;
+
+    color:#777;
+
+    margin-bottom:25px;
+
+}
+
+
+
+/* reason box */
+
+.reason{
+
+    background:#fff;
+
+    border:1px solid #e7b8ca;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    margin:12px 0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+
+
+.reason:hover{
+
+    transform:scale(1.03);
+
+}
+
+
+
+.heart{
+
+    font-size:20px;
+
+    color:#ddd;
+
+    transition:.4s;
+
+}
+
+
+
+.reason.active .heart{
+
+    color:#ff4f91;
+
+    transform:scale(1.4) rotate(15deg);
+
+}
+
+
+
+
+.text{
+
+    text-align:left;
+
+}
+
+
+
+.title{
+
+    color:#8b4163;
+
+    font-weight:bold;
+
+    font-size:14px;
+
+}
+
+
+
+.desc{
+
+    font-size:11px;
+
+    color:#777;
+
+}
+
+
+
+/* bubble animation */
+
+.reason.pop{
+
+    animation:bubble .6s;
+
+}
+
+
+
+@keyframes bubble{
+
+0%{
+transform:scale(1);
+}
+
+40%{
+transform:scale(1.12) translateY(-10px);
+}
+
+70%{
+transform:scale(.95);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+
+
+
+.love{
+
+position:absolute;
+
+font-size:20px;
+
+animation:fly 1s forwards;
+
+pointer-events:none;
+
+}
+
+
+
+@keyframes fly{
+
+0%{
+
+transform:translateY(0) scale(0);
+
+opacity:1;
+
+}
+
+
+100%{
+
+transform:translateY(-120px) scale(1.5);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* next button */
+
+.next{
+
+margin-top:25px;
+
+background:#d96b9b;
+
+border:none;
+
+color:white;
+
+padding:12px 40px;
+
+border-radius:30px;
+
+font-size:15px;
+
+cursor:pointer;
+
+}
+
+
+
+
+
+@media(max-width:500px){
+
+
+.container{
+
+width:88%;
+
+padding:25px 18px 35px;
+
+}
+
+
+h1{
+
+font-size:22px;
+
+}
+
+
+.title{
+
+font-size:13px;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<button class="back" onclick="history.back()">
+
+⬅ Back
+
+</button>
+
+
+
+<div class="container">
+
+
+<h1>
+Reasons Why I Like You 💗
+</h1>
+
+
+<div class="subtitle">
+
+Tekan yang mana awak setuju .
+
+</div>
+
+
+
+
+<div class="reason" onclick="love(this)">
+
+<div class="heart">♡</div>
+
+<div class="text">
+
+<div class="title">
+Baikkk
+</div>
+
+<div class="desc">
+Tapi kalau merajuk or marah seharian juga
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="reason" onclick="love(this)">
+
+<div class="heart">♡</div>
+
+<div class="text">
+
+<div class="title">
+Gentleman
+</div>
+
+<div class="desc">
+Maybe ? kan kan
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="reason" onclick="love(this)">
+
+<div class="heart">♡</div>
+
+<div class="text">
+
+<div class="title">
+Kelakar
+</div>
+
+<div class="desc">
+Yang ni I Lurvee
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="reason" onclick="love(this)">
+
+<div class="heart">♡</div>
+
+<div class="text">
+
+<div class="title">
+Handsome & Cute
+</div>
+
+<div class="desc">
+Btw semua la ada kat dia
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="reason" onclick="love(this)">
+
+<div class="heart">♡</div>
+
+<div class="text">
+
+<div class="title">
+You healed a part of me that I thought would never heal
+</div>
+
+<div class="desc">
+Apa reason dia ? tu rahsia
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="reason" onclick="love(this)">
+
+<div class="heart">♡</div>
+
+<div class="text">
+
+<div class="title">
+I love how you match my energy
+</div>
+
+<div class="desc">
+Okay ni rahsia kita dua je
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<button class="next" onclick="location.href='f4.html'">
+
+Next 💕
+
+</button>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function love(element){
+
+
+element.classList.toggle("active");
+
+
+element.classList.add("pop");
+
+
+setTimeout(()=>{
+
+element.classList.remove("pop");
+
+},600);
+
+
+
+let heart=document.createElement("div");
+
+heart.className="love";
+
+heart.innerHTML="💗";
+
+
+heart.style.left=(event.clientX)+"px";
+
+heart.style.top=(event.clientY)+"px";
+
+
+document.body.appendChild(heart);
+
+
+
+setTimeout(()=>{
+
+heart.remove();
+
+},1000);
+
+
+}
+
+
+</script>
+
+
+
+</body>
+</html>
